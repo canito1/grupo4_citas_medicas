@@ -48,7 +48,7 @@ La API estará disponible en:
 - **HTTP:** `http://localhost:5000`
 - **HTTPS:** `https://localhost:5001`
 - **Scalar API Reference:** `http://localhost:5000` (raíz)
-- **Especificación OpenAPI:** `http://localhost:5000/swagger/v1/swagger.json`
+- **Especificación OpenAPI:** `http://localhost:5000/openapi/v1.json`
 
 ---
 

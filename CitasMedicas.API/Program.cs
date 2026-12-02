@@ -23,27 +23,20 @@ builder.Services.AddSingleton<IMedicoService, MedicoService>();
 builder.Services.AddSingleton<ICitaService, CitaService>();
 
 // OpenAPI
-builder.Services.AddEndpointsApiExplorer();
-builder.Services.AddSwaggerGen(options =>
+builder.Services.AddOpenApiDocument(options =>
 {
-    options.SwaggerDoc("v1", new()
+    options.Title = "Citas Médicas API";
+    options.Version = "v1";
+    options.Description = "API RESTful para la gestión de citas médicas de una clínica privada. " +
+                          "Permite registrar, consultar, actualizar y cancelar citas, pacientes y médicos.";
+    options.PostProcess = document =>
     {
-        Title = "Citas Médicas API",
-        Version = "v1",
-        Description = "API RESTful para la gestión de citas médicas de una clínica privada. " +
-                      "Permite registrar, consultar, actualizar y cancelar citas, pacientes y médicos.",
-        Contact = new()
+        document.Info.Contact = new NSwag.OpenApiContact
         {
             Name = "Equipo de Desarrollo Backend",
             Email = "dev@clinica.com"
-        }
-    });
-
-    // Incluir comentarios XML en la especificación OpenAPI
-    var xmlFile = $"{System.Reflection.Assembly.GetExecutingAssembly().GetName().Name}.xml";
-    var xmlPath = Path.Combine(AppContext.BaseDirectory, xmlFile);
-    if (File.Exists(xmlPath))
-        options.IncludeXmlComments(xmlPath);
+        };
+    };
 });
 
 var app = builder.Build();
@@ -55,10 +48,13 @@ app.UseMiddleware<ExceptionMiddleware>();
 
 if (app.Environment.IsDevelopment())
 {
-    app.MapSwagger("/swagger/{documentName}/swagger.json");
+    app.UseOpenApi(options =>
+    {
+        options.Path = "/openapi/{documentName}.json";
+    });
     app.MapScalarApiReference("/", options => options
         .WithTitle("Citas Médicas API")
-        .WithOpenApiRoutePattern("/swagger/{documentName}/swagger.json"));
+        .WithOpenApiRoutePattern("/openapi/{documentName}.json"));
 }
 
 app.UseHttpsRedirection();
