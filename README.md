@@ -6,9 +6,9 @@
 
 # ClínicaApi - Sistema de Gestión de Citas Médicas (API RESTful)
 
-| Datos Académicos | Detalle |
-|---|---|
-| Unidad Didáctica | Desarrollo de Servicios Web |
+| **Datos académicos** | **Detalle** |
+|:--|:--|
+| Unidad didáctica | Desarrollo de Servicios Web |
 | Equipo | Grupo 4 |
 | Integrantes | Vargas Rocha Juan<br>Sotomayor Alejandro<br>Huarote Imanol |
 | Tecnologías | C# · .NET 10 (ASP.NET Core) · Scalar / OpenAPI · Postman |
