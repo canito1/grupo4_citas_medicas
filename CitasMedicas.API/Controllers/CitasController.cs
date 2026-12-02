@@ -10,7 +10,6 @@ namespace CitasMedicas.API.Controllers;
 /// </summary>
 [ApiController]
 [Route("api/[controller]")]
-[Produces("application/json")]
 public class CitasController : ControllerBase
 {
     private readonly ICitaService _citaService;
