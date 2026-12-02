@@ -1,6 +1,7 @@
 using CitasMedicas.API.Interfaces;
 using CitasMedicas.API.Middleware;
 using CitasMedicas.API.Services;
+using Scalar.AspNetCore;
 using System.Text.Json.Serialization;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -21,7 +22,7 @@ builder.Services.AddSingleton<IPacienteService, PacienteService>();
 builder.Services.AddSingleton<IMedicoService, MedicoService>();
 builder.Services.AddSingleton<ICitaService, CitaService>();
 
-// Swagger / OpenAPI
+// OpenAPI
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen(options =>
 {
@@ -38,7 +39,7 @@ builder.Services.AddSwaggerGen(options =>
         }
     });
 
-    // Incluir comentarios XML en Swagger
+    // Incluir comentarios XML en la especificación OpenAPI
     var xmlFile = $"{System.Reflection.Assembly.GetExecutingAssembly().GetName().Name}.xml";
     var xmlPath = Path.Combine(AppContext.BaseDirectory, xmlFile);
     if (File.Exists(xmlPath))
@@ -54,12 +55,10 @@ app.UseMiddleware<ExceptionMiddleware>();
 
 if (app.Environment.IsDevelopment())
 {
-    app.UseSwagger();
-    app.UseSwaggerUI(options =>
-    {
-        options.SwaggerEndpoint("/swagger/v1/swagger.json", "Citas Médicas API v1");
-        options.RoutePrefix = string.Empty; // Swagger en la raíz: http://localhost:PORT/
-    });
+    app.MapSwagger("/swagger/{documentName}/swagger.json");
+    app.MapScalarApiReference("/", options => options
+        .WithTitle("Citas Médicas API")
+        .WithOpenApiRoutePattern("/swagger/{documentName}/swagger.json"));
 }
 
 app.UseHttpsRedirection();

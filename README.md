@@ -12,7 +12,7 @@
 | Docente | Félix Contreras |
 | Equipo | Grupo 4 |
 | Integrantes | Vargas Rocha Juan, Sotomayor Alejandro, Huarote Imanol |
-| Tecnologías | C# · .NET 8 (ASP.NET Core) · Swagger · Postman |
+| Tecnologías | C# · .NET 8 (ASP.NET Core) · Scalar / OpenAPI · Postman |
 
 
 API RESTful desarrollada con **ASP.NET Core 8** para la gestión de citas médicas de una clínica privada. Permite registrar, consultar, actualizar y cancelar citas, pacientes y médicos. Los datos se almacenan en memoria durante la ejecución (sin base de datos).
@@ -47,7 +47,8 @@ dotnet run --project CitasMedicas.API/CitasMedicas.API.csproj
 La API estará disponible en:
 - **HTTP:** `http://localhost:5000`
 - **HTTPS:** `https://localhost:5001`
-- **Swagger UI:** `http://localhost:5000` (raíz)
+- **Scalar API Reference:** `http://localhost:5000` (raíz)
+- **Especificación OpenAPI:** `http://localhost:5000/swagger/v1/swagger.json`
 
 ---
 
