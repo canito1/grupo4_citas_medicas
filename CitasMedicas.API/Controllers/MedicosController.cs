@@ -1,5 +1,5 @@
 using CitasMedicas.API.Interfaces;
-using CitasMedicas.API.Models;
+using CitasMedicas.API.Dtos;
 using Microsoft.AspNetCore.Mvc;
 
 namespace CitasMedicas.API.Controllers;
@@ -23,10 +23,10 @@ public class MedicosController : ControllerBase
     /// Obtiene todos los médicos registrados.
     /// </summary>
     [HttpGet]
-    [ProducesResponseType(typeof(IEnumerable<Medico>), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(IEnumerable<MedicoResponseDto>), StatusCodes.Status200OK)]
     public IActionResult ObtenerTodos()
     {
-        var medicos = _medicoService.ObtenerTodos();
+        var medicos = _medicoService.ObtenerTodos().Select(medico => medico.ToDto());
         return Ok(medicos);
     }
 
@@ -35,11 +35,11 @@ public class MedicosController : ControllerBase
     /// </summary>
     /// <param name="id">ID del médico.</param>
     [HttpGet("{id:int}")]
-    [ProducesResponseType(typeof(Medico), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(MedicoResponseDto), StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status404NotFound)]
     public IActionResult ObtenerPorId(int id)
     {
-        var medico = _medicoService.ObtenerPorId(id);
+        var medico = _medicoService.ObtenerPorId(id).ToDto();
         return Ok(medico);
     }
 
@@ -48,12 +48,12 @@ public class MedicosController : ControllerBase
     /// </summary>
     /// <param name="medico">Datos del médico a registrar.</param>
     [HttpPost]
-    [ProducesResponseType(typeof(Medico), StatusCodes.Status201Created)]
+    [ProducesResponseType(typeof(MedicoResponseDto), StatusCodes.Status201Created)]
     [ProducesResponseType(StatusCodes.Status400BadRequest)]
     [ProducesResponseType(StatusCodes.Status409Conflict)]
-    public IActionResult Crear([FromBody] Medico medico)
+    public IActionResult Crear([FromBody] MedicoRequestDto medico)
     {
-        var creado = _medicoService.Crear(medico);
+        var creado = _medicoService.Crear(medico.ToModel()).ToDto();
         return CreatedAtAction(nameof(ObtenerPorId), new { id = creado.Id }, creado);
     }
 
@@ -63,13 +63,13 @@ public class MedicosController : ControllerBase
     /// <param name="id">ID del médico a actualizar.</param>
     /// <param name="medico">Nuevos datos del médico.</param>
     [HttpPut("{id:int}")]
-    [ProducesResponseType(typeof(Medico), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(MedicoResponseDto), StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status400BadRequest)]
     [ProducesResponseType(StatusCodes.Status404NotFound)]
     [ProducesResponseType(StatusCodes.Status409Conflict)]
-    public IActionResult Actualizar(int id, [FromBody] Medico medico)
+    public IActionResult Actualizar(int id, [FromBody] MedicoRequestDto medico)
     {
-        var actualizado = _medicoService.Actualizar(id, medico);
+        var actualizado = _medicoService.Actualizar(id, medico.ToModel()).ToDto();
         return Ok(actualizado);
     }
 

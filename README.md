@@ -1,4 +1,19 @@
-# Citas Médicas API
+
+# 🏛 ZEGEL — ESCUELA DE TECNOLOGÍA
+
+### Evaluación Parcial — Desarrollo de Servicios Web
+
+
+# ClínicaApi - Sistema de Gestión de Citas Médicas (API RESTful)
+
+| Datos Académicos
+
+| Unidad Didáctica | Desarrollo de Servicios Web |
+| Docente | Félix Contreras |
+| Equipo | Grupo 4 |
+| Integrantes | Vargas Rocha Juan, Sotomayor Alejandro, Huarote Imanol |
+| Tecnologías | C# · .NET 8 (ASP.NET Core) · Swagger · Postman |
+
 
 API RESTful desarrollada con **ASP.NET Core 8** para la gestión de citas médicas de una clínica privada. Permite registrar, consultar, actualizar y cancelar citas, pacientes y médicos. Los datos se almacenan en memoria durante la ejecución (sin base de datos).
 
@@ -41,6 +56,7 @@ La API estará disponible en:
 ```
 CitasMedicas.API/
 ├── Controllers/          # Controladores REST (Pacientes, Médicos, Citas)
+├── Dtos/                 # DTOs de solicitud y respuesta de la API
 ├── Exceptions/           # Excepciones personalizadas (NotFoundException, ConflictException)
 ├── Interfaces/           # Contratos de servicios (IPacienteService, IMedicoService, ICitaService)
 ├── Middleware/           # Middleware de manejo centralizado de excepciones
@@ -49,6 +65,8 @@ CitasMedicas.API/
 ├── Program.cs            # Configuración de la aplicación y DI
 └── appsettings.json      # Configuración general
 ```
+
+Los endpoints usan DTOs para separar los datos de entrada y salida de los modelos internos. Las solicitudes de creación y actualización reciben `PacienteRequestDto`, `MedicoRequestDto` o `CitaRequestDto`; las respuestas usan los DTOs correspondientes e incluyen los datos relacionados de paciente y médico en las citas.
 
 ---
 
