@@ -1,5 +1,5 @@
-using CitasMedicas.API.Interfaces;
 using CitasMedicas.API.Dtos;
+using CitasMedicas.API.Interfaces;
 using CitasMedicas.API.Models;
 using Microsoft.AspNetCore.Mvc;
 
@@ -26,8 +26,7 @@ public class CitasController : ControllerBase
     [ProducesResponseType(typeof(IEnumerable<CitaResponseDto>), StatusCodes.Status200OK)]
     public IActionResult ObtenerTodas()
     {
-        var citas = _citaService.ObtenerTodas().Select(cita => cita.ToDto());
-        return Ok(citas);
+        return Ok(_citaService.ObtenerTodas().Select(MapearRespuesta));
     }
 
     /// <summary>
@@ -39,8 +38,7 @@ public class CitasController : ControllerBase
     [ProducesResponseType(StatusCodes.Status404NotFound)]
     public IActionResult ObtenerPorId(int id)
     {
-        var cita = _citaService.ObtenerPorId(id).ToDto();
-        return Ok(cita);
+        return Ok(MapearRespuesta(_citaService.ObtenerPorId(id)));
     }
 
     /// <summary>
@@ -52,8 +50,7 @@ public class CitasController : ControllerBase
     [ProducesResponseType(StatusCodes.Status404NotFound)]
     public IActionResult ObtenerPorPaciente(int pacienteId)
     {
-        var citas = _citaService.ObtenerPorPaciente(pacienteId).Select(cita => cita.ToDto());
-        return Ok(citas);
+        return Ok(_citaService.ObtenerPorPaciente(pacienteId).Select(MapearRespuesta));
     }
 
     /// <summary>
@@ -65,8 +62,7 @@ public class CitasController : ControllerBase
     [ProducesResponseType(StatusCodes.Status404NotFound)]
     public IActionResult ObtenerPorMedico(int medicoId)
     {
-        var citas = _citaService.ObtenerPorMedico(medicoId).Select(cita => cita.ToDto());
-        return Ok(citas);
+        return Ok(_citaService.ObtenerPorMedico(medicoId).Select(MapearRespuesta));
     }
 
     /// <summary>
@@ -80,7 +76,15 @@ public class CitasController : ControllerBase
     [ProducesResponseType(StatusCodes.Status409Conflict)]
     public IActionResult Crear([FromBody] CitaRequestDto cita)
     {
-        var creada = _citaService.Crear(cita.ToModel()).ToDto();
+        var modelo = new Cita
+        {
+            PacienteId = cita.PacienteId,
+            MedicoId = cita.MedicoId,
+            FechaHora = cita.FechaHora,
+            Motivo = cita.Motivo,
+            Observaciones = cita.Observaciones
+        };
+        var creada = MapearRespuesta(_citaService.Crear(modelo));
         return CreatedAtAction(nameof(ObtenerPorId), new { id = creada.Id }, creada);
     }
 
@@ -96,8 +100,15 @@ public class CitasController : ControllerBase
     [ProducesResponseType(StatusCodes.Status409Conflict)]
     public IActionResult Actualizar(int id, [FromBody] CitaRequestDto cita)
     {
-        var actualizada = _citaService.Actualizar(id, cita.ToModel()).ToDto();
-        return Ok(actualizada);
+        var modelo = new Cita
+        {
+            PacienteId = cita.PacienteId,
+            MedicoId = cita.MedicoId,
+            FechaHora = cita.FechaHora,
+            Motivo = cita.Motivo,
+            Observaciones = cita.Observaciones
+        };
+        return Ok(MapearRespuesta(_citaService.Actualizar(id, modelo)));
     }
 
     /// <summary>
@@ -112,8 +123,7 @@ public class CitasController : ControllerBase
     [ProducesResponseType(StatusCodes.Status409Conflict)]
     public IActionResult CambiarEstado(int id, [FromBody] EstadoCita estado)
     {
-        var actualizada = _citaService.CambiarEstado(id, estado).ToDto();
-        return Ok(actualizada);
+        return Ok(MapearRespuesta(_citaService.CambiarEstado(id, estado)));
     }
 
     /// <summary>
@@ -128,4 +138,34 @@ public class CitasController : ControllerBase
         _citaService.Eliminar(id);
         return NoContent();
     }
+
+    private static CitaResponseDto MapearRespuesta(Cita cita) => new()
+    {
+        Id = cita.Id,
+        PacienteId = cita.PacienteId,
+        MedicoId = cita.MedicoId,
+        FechaHora = cita.FechaHora,
+        Motivo = cita.Motivo,
+        Estado = cita.Estado,
+        Observaciones = cita.Observaciones,
+        Paciente = cita.Paciente is null ? null : new PacienteResponseDto
+        {
+            Id = cita.Paciente.Id,
+            Nombre = cita.Paciente.Nombre,
+            Apellido = cita.Paciente.Apellido,
+            Dni = cita.Paciente.Dni,
+            Telefono = cita.Paciente.Telefono,
+            Email = cita.Paciente.Email,
+            FechaNacimiento = cita.Paciente.FechaNacimiento
+        },
+        Medico = cita.Medico is null ? null : new MedicoResponseDto
+        {
+            Id = cita.Medico.Id,
+            Nombre = cita.Medico.Nombre,
+            Apellido = cita.Medico.Apellido,
+            Especialidad = cita.Medico.Especialidad,
+            NumeroColegiatura = cita.Medico.NumeroColegiatura,
+            Email = cita.Medico.Email
+        }
+    };
 }

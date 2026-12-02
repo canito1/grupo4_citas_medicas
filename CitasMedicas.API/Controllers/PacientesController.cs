@@ -1,5 +1,6 @@
 using CitasMedicas.API.Interfaces;
 using CitasMedicas.API.Dtos;
+using CitasMedicas.API.Models;
 using Microsoft.AspNetCore.Mvc;
 
 namespace CitasMedicas.API.Controllers;
@@ -26,7 +27,16 @@ public class PacientesController : ControllerBase
     [ProducesResponseType(typeof(IEnumerable<PacienteResponseDto>), StatusCodes.Status200OK)]
     public IActionResult ObtenerTodos()
     {
-        var pacientes = _pacienteService.ObtenerTodos().Select(paciente => paciente.ToDto());
+        var pacientes = _pacienteService.ObtenerTodos().Select(paciente => new PacienteResponseDto
+        {
+            Id = paciente.Id,
+            Nombre = paciente.Nombre,
+            Apellido = paciente.Apellido,
+            Dni = paciente.Dni,
+            Telefono = paciente.Telefono,
+            Email = paciente.Email,
+            FechaNacimiento = paciente.FechaNacimiento
+        });
         return Ok(pacientes);
     }
 
@@ -39,7 +49,17 @@ public class PacientesController : ControllerBase
     [ProducesResponseType(StatusCodes.Status404NotFound)]
     public IActionResult ObtenerPorId(int id)
     {
-        var paciente = _pacienteService.ObtenerPorId(id).ToDto();
+        var modelo = _pacienteService.ObtenerPorId(id);
+        var paciente = new PacienteResponseDto
+        {
+            Id = modelo.Id,
+            Nombre = modelo.Nombre,
+            Apellido = modelo.Apellido,
+            Dni = modelo.Dni,
+            Telefono = modelo.Telefono,
+            Email = modelo.Email,
+            FechaNacimiento = modelo.FechaNacimiento
+        };
         return Ok(paciente);
     }
 
@@ -53,7 +73,26 @@ public class PacientesController : ControllerBase
     [ProducesResponseType(StatusCodes.Status409Conflict)]
     public IActionResult Crear([FromBody] PacienteRequestDto paciente)
     {
-        var creado = _pacienteService.Crear(paciente.ToModel()).ToDto();
+        var modelo = new Paciente
+        {
+            Nombre = paciente.Nombre,
+            Apellido = paciente.Apellido,
+            Dni = paciente.Dni,
+            Telefono = paciente.Telefono,
+            Email = paciente.Email,
+            FechaNacimiento = paciente.FechaNacimiento
+        };
+        var creadoModelo = _pacienteService.Crear(modelo);
+        var creado = new PacienteResponseDto
+        {
+            Id = creadoModelo.Id,
+            Nombre = creadoModelo.Nombre,
+            Apellido = creadoModelo.Apellido,
+            Dni = creadoModelo.Dni,
+            Telefono = creadoModelo.Telefono,
+            Email = creadoModelo.Email,
+            FechaNacimiento = creadoModelo.FechaNacimiento
+        };
         return CreatedAtAction(nameof(ObtenerPorId), new { id = creado.Id }, creado);
     }
 
@@ -69,7 +108,26 @@ public class PacientesController : ControllerBase
     [ProducesResponseType(StatusCodes.Status409Conflict)]
     public IActionResult Actualizar(int id, [FromBody] PacienteRequestDto paciente)
     {
-        var actualizado = _pacienteService.Actualizar(id, paciente.ToModel()).ToDto();
+        var modelo = new Paciente
+        {
+            Nombre = paciente.Nombre,
+            Apellido = paciente.Apellido,
+            Dni = paciente.Dni,
+            Telefono = paciente.Telefono,
+            Email = paciente.Email,
+            FechaNacimiento = paciente.FechaNacimiento
+        };
+        var actualizadoModelo = _pacienteService.Actualizar(id, modelo);
+        var actualizado = new PacienteResponseDto
+        {
+            Id = actualizadoModelo.Id,
+            Nombre = actualizadoModelo.Nombre,
+            Apellido = actualizadoModelo.Apellido,
+            Dni = actualizadoModelo.Dni,
+            Telefono = actualizadoModelo.Telefono,
+            Email = actualizadoModelo.Email,
+            FechaNacimiento = actualizadoModelo.FechaNacimiento
+        };
         return Ok(actualizado);
     }
 

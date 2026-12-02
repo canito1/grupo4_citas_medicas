@@ -13,8 +13,6 @@ builder.Services.AddControllers()
     {
         // Serializar enums como strings (ej. "Programada" en vez de 0)
         options.JsonSerializerOptions.Converters.Add(new JsonStringEnumConverter());
-        // Ignorar referencias circulares
-        options.JsonSerializerOptions.ReferenceHandler = ReferenceHandler.IgnoreCycles;
     });
 
 // Registrar servicios como Singleton para mantener los datos en memoria durante la ejecución

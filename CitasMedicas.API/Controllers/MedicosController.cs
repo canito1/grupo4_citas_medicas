@@ -1,5 +1,6 @@
 using CitasMedicas.API.Interfaces;
 using CitasMedicas.API.Dtos;
+using CitasMedicas.API.Models;
 using Microsoft.AspNetCore.Mvc;
 
 namespace CitasMedicas.API.Controllers;
@@ -25,7 +26,15 @@ public class MedicosController : ControllerBase
     [ProducesResponseType(typeof(IEnumerable<MedicoResponseDto>), StatusCodes.Status200OK)]
     public IActionResult ObtenerTodos()
     {
-        var medicos = _medicoService.ObtenerTodos().Select(medico => medico.ToDto());
+        var medicos = _medicoService.ObtenerTodos().Select(medico => new MedicoResponseDto
+        {
+            Id = medico.Id,
+            Nombre = medico.Nombre,
+            Apellido = medico.Apellido,
+            Especialidad = medico.Especialidad,
+            NumeroColegiatura = medico.NumeroColegiatura,
+            Email = medico.Email
+        });
         return Ok(medicos);
     }
 
@@ -38,7 +47,16 @@ public class MedicosController : ControllerBase
     [ProducesResponseType(StatusCodes.Status404NotFound)]
     public IActionResult ObtenerPorId(int id)
     {
-        var medico = _medicoService.ObtenerPorId(id).ToDto();
+        var modelo = _medicoService.ObtenerPorId(id);
+        var medico = new MedicoResponseDto
+        {
+            Id = modelo.Id,
+            Nombre = modelo.Nombre,
+            Apellido = modelo.Apellido,
+            Especialidad = modelo.Especialidad,
+            NumeroColegiatura = modelo.NumeroColegiatura,
+            Email = modelo.Email
+        };
         return Ok(medico);
     }
 
@@ -52,7 +70,24 @@ public class MedicosController : ControllerBase
     [ProducesResponseType(StatusCodes.Status409Conflict)]
     public IActionResult Crear([FromBody] MedicoRequestDto medico)
     {
-        var creado = _medicoService.Crear(medico.ToModel()).ToDto();
+        var modelo = new Medico
+        {
+            Nombre = medico.Nombre,
+            Apellido = medico.Apellido,
+            Especialidad = medico.Especialidad,
+            NumeroColegiatura = medico.NumeroColegiatura,
+            Email = medico.Email
+        };
+        var creadoModelo = _medicoService.Crear(modelo);
+        var creado = new MedicoResponseDto
+        {
+            Id = creadoModelo.Id,
+            Nombre = creadoModelo.Nombre,
+            Apellido = creadoModelo.Apellido,
+            Especialidad = creadoModelo.Especialidad,
+            NumeroColegiatura = creadoModelo.NumeroColegiatura,
+            Email = creadoModelo.Email
+        };
         return CreatedAtAction(nameof(ObtenerPorId), new { id = creado.Id }, creado);
     }
 
@@ -68,7 +103,24 @@ public class MedicosController : ControllerBase
     [ProducesResponseType(StatusCodes.Status409Conflict)]
     public IActionResult Actualizar(int id, [FromBody] MedicoRequestDto medico)
     {
-        var actualizado = _medicoService.Actualizar(id, medico.ToModel()).ToDto();
+        var modelo = new Medico
+        {
+            Nombre = medico.Nombre,
+            Apellido = medico.Apellido,
+            Especialidad = medico.Especialidad,
+            NumeroColegiatura = medico.NumeroColegiatura,
+            Email = medico.Email
+        };
+        var actualizadoModelo = _medicoService.Actualizar(id, modelo);
+        var actualizado = new MedicoResponseDto
+        {
+            Id = actualizadoModelo.Id,
+            Nombre = actualizadoModelo.Nombre,
+            Apellido = actualizadoModelo.Apellido,
+            Especialidad = actualizadoModelo.Especialidad,
+            NumeroColegiatura = actualizadoModelo.NumeroColegiatura,
+            Email = actualizadoModelo.Email
+        };
         return Ok(actualizado);
     }
 

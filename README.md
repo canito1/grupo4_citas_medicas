@@ -6,27 +6,26 @@
 
 # ClínicaApi - Sistema de Gestión de Citas Médicas (API RESTful)
 
-| Datos Académicos
-
+| Datos Académicos | Detalle |
+|---|---|
 | Unidad Didáctica | Desarrollo de Servicios Web |
-| Docente | Félix Contreras |
 | Equipo | Grupo 4 |
-| Integrantes | Vargas Rocha Juan, Sotomayor Alejandro, Huarote Imanol |
-| Tecnologías | C# · .NET 8 (ASP.NET Core) · Scalar / OpenAPI · Postman |
+| Integrantes | Vargas Rocha Juan<br>Sotomayor Alejandro<br>Huarote Imanol |
+| Tecnologías | C# · .NET 10 (ASP.NET Core) · Scalar / OpenAPI · Postman |
 
 
-API RESTful desarrollada con **ASP.NET Core 8** para la gestión de citas médicas de una clínica privada. Permite registrar, consultar, actualizar y cancelar citas, pacientes y médicos. Los datos se almacenan en memoria durante la ejecución (sin base de datos).
+API RESTful desarrollada con **ASP.NET Core 10** para la gestión de citas médicas de una clínica privada. Permite registrar, consultar, actualizar y cancelar citas, pacientes y médicos. Los datos se almacenan en memoria durante la ejecución (sin base de datos).
 
 ---
 
 ## Requisitos
 
-- [.NET 8 SDK](https://dotnet.microsoft.com/download/dotnet/8.0)
+- [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0)
 
 Verificar instalación:
 ```bash
 dotnet --version
-# Debe mostrar 8.x.x
+# Debe mostrar 10.x.x
 ```
 
 ---

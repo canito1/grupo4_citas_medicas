@@ -1,7 +1,7 @@
 {
   "info": {
     "_postman_id": "citas-medicas-api-v1",
-    "name": "Citas Médicas API - Validaciones y pruebas REST",
+    "name": "Grupo 04 - Citas Médicas API - Validaciones y pruebas REST",
     "description": "Colección de pruebas de integración para Pacientes, Médicos y Citas. Ejecutar los requests en orden con Collection Runner; los IDs se guardan automáticamente. Cambia la variable baseUrl si la API usa otro puerto.",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
